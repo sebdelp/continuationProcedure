@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>initialization</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.CodeBlock { background-color: #F5F5F5; margin: 10px 15px 10px 0; display: inline-block }
+.S3 { border-left: 0.666667px solid rgb(217, 217, 217); border-right: 0.666667px solid rgb(217, 217, 217); border-top: 0.666667px solid rgb(217, 217, 217); border-bottom: 0.666667px solid rgb(217, 217, 217); border-radius: 4px; padding: 6px 45px 4px 13px; line-height: 18.004px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }
+.S4 { margin: 10px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S5 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S6 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>initialization</span></h1><div  class = 'S1'><span>Initialization of the continuation procedure.</span></div><h2  class = 'S2'><span>Syntax</span></h2><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre"><span >cp.initialization()</span></span></div></div></div><div  class = 'S4'><span>or</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre"><span >initialization(cp)</span></span></div></div></div><h2  class = 'S2'><span>Description</span></h2><div  class = 'S1'><span>The initialization of the continuation procedure performs the following :</span></div><ul  class = 'S5'><li  class = 'S6'><span>It resets the scheduler to its initial state</span></li><li  class = 'S6'><span>If  </span><span style=' font-family: monospace;'>doNotCheckInitialSol</span><span> is </span><span style=' font-family: monospace;'>false</span><span>, then the problem is solved using the provided initial solution and </span><span mathmlencoding="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;inline&quot;&gt;&lt;mrow&gt;&lt;mi&gt;λ&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;/math&gt;" style="vertical-align:-5px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEkAAAAkCAYAAADFGRdYAAAAAXNSR0IArs4c6QAAAy9JREFUaEPtmM9LFVEUx7/nvplnopsghUiZefMeQrYKiiICFy1r149FUQQSlkGBBEVRUJsoAkEqqMBdtSiMyIigoBYtWvQHKDpzRRCUVkk6zXszJ268F/JIveb448l96++795zP/Z7DnEMwv0UJ0KIKI4CBpGECA8lA0iCgITFOMpA0CGhIjJNShkS5XO4ogHvMPCWEOO77/rDGHetS0tbWtiWKom4iqguC4NpCQWo7yXXdvUT0GsAvAK3MfFtKqQ7ndUlhnqAUnGKxeBZAD4DNRHTH9/0ry4bU3t6enZ2d7U2S5ENDQ8PbMAzvMrObzWZPDg0NTdcCpEKhUFcqlboAbCUiG8AFAHZqkBzHyQkhzmUymesjIyO/crncEQCXbNs+NDw8/L0WIAHIlOOM8/l8c5IkbwHsSg1SNQTXdTvU4TUG6W8a5ZIbBLDHQFq4L60KpHMzMzOdk5OTP2uk3FbVSZbrurcAOFEUnZmYmJgxkKoIeJ53kJlfAXjOzF1SylAX0txeoPuff+mY+dlyHmhFe1KhUNgRx/EAgDadhled4IaH1NTU1NjY2PgAwCmV/P9AWo570vzvSjlJ9aGrRHSTmb8RUUhE/b7v96cZ/GqdtSKQPM87wMwvAFhEdDpJksNCiI8GUvlZ8/l8a5IkambbqeY1y7J64zh+CuBxEAQvV+v107wnVSdV9aEvpVLpWH19fVQsFgeZ+bKU8vNSgt+IjZs8zzvNzI8AhMx8VEr5vjL3MPOlCiTXdTdJKdV2YMGNwIaDVJ7P1PfQ5vJa5AaAkuM424UQ74io0/f9j47j7BNC7AuC4N5SXLWW2lTKzXGcrUKI5wA6APwps/Hx8QmVWAUSgCfZbLYviqL7zPxQSvl1LRNfyt1pQLI8z1Pbx4sApitlVgmipaVlm23bajjcAeAHEb0Jw/B8LY0nnuftZmaVQzMz91uW1a1WQPOBrt5Mzu1D9twym3OAWuOeBNAHYFAI0TM6Ojq1lJdcI6361ttPRIcBnFBtpBxHEcAAEb2P4/jT2NhYUB2f9vp2jRJbF9caSBrPYCAZSBoENCTGSQaSBgENiXGSgaRBQEPyGyYR6TTK9C4+AAAAAElFTkSuQmCC" width="36.5" height="18" /></span><span>. If the provided solution is not feasible, then an exception is raised. Once the problem is solved, the function </span><span style=' font-family: monospace;'>modifySolutionFcn</span><span> is run to modify the computed solution.</span></li><li  class = 'S6'><span>If the </span><span style=' font-family: monospace;'>modifySolutionFcn</span><span> is not empty, then it is run with </span><span style=' font-family: monospace;'>status=1</span><span>. In general, this allows to initialize all the subplots and/or tiledlayour for later usage.</span></li></ul><div  class = 'S1'><span>In general, you will not call this function. In stead you will simply defines a continuation procedure and then call its </span><a href = "./continuationProcedure_run.html"><span>run</span></a><span> method.</span></div><h2  class = 'S2'><span>See Also</span></h2><div  class = 'S1'><a href = "./continuationProcedure_run.html"><span>run</span></a><span> | </span><a href = "./continuationProcedure_takeStep.html"><span>takeStep</span></a></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% initialization
+% Initialization of the continuation procedure.
+%% Syntax
+
+cp.initialization()
+%% 
+% or
+
+initialization(cp)
+%% Description
+% The initialization of the continuation procedure performs the following :
+%% 
+% * It resets the scheduler to its initial state
+% * If  |doNotCheckInitialSol| is |false|, then the problem is solved using 
+% the provided initial solution and $\lambda =1$. If the provided solution is 
+% not feasible, then an exception is raised. Once the problem is solved, the function 
+% |modifySolutionFcn| is run to modify the computed solution.
+% * If the |modifySolutionFcn| is not empty, then it is run with |status=1|. 
+% In general, this allows to initialize all the subplots and/or tiledlayour for 
+% later usage.
+%% 
+% In general, you will not call this function. In stead you will simply defines 
+% a continuation procedure and then call its <./continuationProcedure_run.mlx 
+% run> method.
+%% See Also
+% <./continuationProcedure_run.mlx run> | <./continuationProcedure_takeStep.mlx 
+% takeStep>
+##### SOURCE END #####
+-->
+</div></body></html>

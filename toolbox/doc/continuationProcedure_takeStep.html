@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>takeStep</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.CodeBlock { background-color: #F5F5F5; margin: 10px 15px 10px 0; display: inline-block }
+.S3 { border-left: 0.666667px solid rgb(217, 217, 217); border-right: 0.666667px solid rgb(217, 217, 217); border-top: 0.666667px solid rgb(217, 217, 217); border-bottom: 0.666667px solid rgb(217, 217, 217); border-radius: 4px; padding: 6px 45px 4px 13px; line-height: 18.004px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }
+.S4 { margin: 10px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S5 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S6 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>takeStep</span></h1><div  class = 'S1'><span>Performs one step of the initialization procedure.</span></div><h2  class = 'S2'><span>Syntax</span></h2><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre"><span >cp.takeStep()</span></span></div></div></div><div  class = 'S4'><span>or</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S3'><span style="white-space: pre"><span >takeStep(cp)</span></span></div></div></div><h2  class = 'S2'><span>Description</span></h2><div  class = 'S1'><span>This function can only be called once the continuation procedure object </span><span style=' font-family: monospace;'>cp</span><span> has been initialized. It performs one iteration of the continuation procedure. Once the step is perform, if the problem was sucessfully solved, </span><span style=' font-family: monospace;'>obj.sol</span><span> is updated with the obtained solution</span><span style=' font-family: monospace;'>.</span><span> </span></div><div  class = 'S1'><span style=' font-family: monospace;'>takeStep</span><span> performs the following steps, in that order:</span></div><ul  class = 'S5'><li  class = 'S6'><span style=' font-family: monospace;'>preIterPrintFcn</span></li><li  class = 'S6'><span style=' font-family: monospace;'>ProblemSolver.solveProblem</span></li><li  class = 'S6'><span style=' font-family: monospace;'>Update history</span></li><li  class = 'S6'><span style=' font-family: monospace;'>postIterPrintFcn</span></li><li  class = 'S6'><span style=' font-family: monospace;'>modifySolutionFcn</span></li><li  class = 'S6'><span style=' font-family: monospace;'>userStopFcn</span></li><li  class = 'S6'><span style=' font-family: monospace;'>plotFigFcn</span></li><li  class = 'S6'><span style=' font-family: monospace;'>Scheduler.updateIterResult</span></li><li  class = 'S6'><span style=' font-family: monospace;'>cp.noIter=cp.noIter+1;</span></li></ul><h2  class = 'S2'><span style=' font-family: monospace;'>See also</span></h2><div  class = 'S1'><a href = "./continuationProcedure_initialization.html"><span>initialization</span></a><span> | </span><a href = "./continuationProcedure_run.html"><span>run</span></a><span> </span></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% takeStep
+% Performs one step of the initialization procedure.
+%% Syntax
+
+cp.takeStep()
+%% 
+% or
+
+takeStep(cp)
+%% Description
+% This function can only be called once the continuation procedure object |cp| 
+% has been initialized. It performs one iteration of the continuation procedure. 
+% Once the step is perform, if the problem was sucessfully solved, |obj.sol| is 
+% updated with the obtained solution|.| 
+% 
+% |takeStep| performs the following steps, in that order:
+%% 
+% * |preIterPrintFcn|
+% * |ProblemSolver.solveProblem|
+% * |Update history|
+% * |postIterPrintFcn|
+% * |modifySolutionFcn|
+% * |userStopFcn|
+% * |plotFigFcn|
+% * |Scheduler.updateIterResult|
+% * |cp.noIter=cp.noIter+1;|
+%% |See also|
+% <./continuationProcedure_initialization.mlx initialization> | <./continuationProcedure_run.mlx 
+% run>
+##### SOURCE END #####
+-->
+</div></body></html>

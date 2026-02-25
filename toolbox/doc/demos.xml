@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<demos>
+    <name>Continuation Procedure</name>
+    <type>toolbox</type>
+    <icon>HelpIcon.DEMOS</icon>
+    <description>A few example to illustrate basic usage of the Continuation Procedure toolbox.</description>
+    <website><a href="https://www.uphf.fr/LAMIH">Link to the LAMIH UMR 8201 website</a></website>
+    
+    <demosection>
+        <label>Boundary Value Problem</label>
+        <demoitem>
+            <label>Toy example</label>
+            <type>other</type>
+            <source>toyProblem</source>
+            <file>example/html/toyProblem.html</file>
+        </demoitem>
+    </demosection>
+    
+    <demosection>
+        <label>Optimal Control Problem</label>
+
+        <demoitem>
+            <label>Generalized Regularization of Constrained Optimal Control Problems (C.R. Heudrich)</label>
+            <type>other</type>
+            <source>regularization_GRCO</source>
+            <file>example/html/regularization_GRCO.html</file>
+        </demoitem>
+        
+        <demoitem>
+            <label>Regularization by perturbations (Pereira et al 2021)</label>
+            <type>other</type>
+            <source>regularizationByPerturbation</source>
+            <file>example/html/regularizationByPerturbation.html</file>
+        </demoitem>
+        <demoitem>
+            <label>State constrained optimal control : an exterior penalty approach</label>
+            <type>other</type>
+            <source>stateConstraint</source>
+            <file>example/html/stateConstraint.html</file>
+        </demoitem>
+        <demoitem>
+            <label>BVP solver comparison on Goddard's problem with an interior penalty approach</label>
+            <type>other</type>
+            <source>benchmarkSolver</source>
+            <file>example/html/benchmarkSolver.html</file>
+        </demoitem>
+        <demoitem>
+            <label>Using singular control regularization and exterior penalty on Goddard's problem</label>
+            <type>other</type>
+            <source>goddard</source>
+            <file>example/html/goddard.html</file>
+        </demoitem>
+        <demoitem>
+            <label>State constrained optimal control with a log-barrier penalty</label>
+            <type>other</type>
+            <source>interiorBarrier</source>
+            <file>example/html/interiorBarrier.html</file>
+        </demoitem>
+
+</demosection>
+
+<demosection>
+       <label>Initialization of BVP</label>
+    
+     <demoitem>
+            <label>Initialization of an optimal control problem</label>
+            <type>other</type>
+            <source>OCPinitialization</source>
+            <file>example/html/OCPinitialization.html</file>
+        </demoitem>
+        <demoitem>
+            <label>Minimum time optimal control</label>
+            <type>other</type>
+            <source>singularTimeOptimalControlProblem</source>
+            <file>example/html/singularTimeOptimalControlProblem.html</file>
+        </demoitem>
+
+</demosection>
+
+</demos>

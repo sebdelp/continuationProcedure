@@ -1,0 +1,174 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Working with functions handles</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin-bottom: 20px; padding-bottom: 4px;  }
+.S2 { margin: 0px; padding: 10px 0px 10px 5px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 700; text-align: start;  }
+.S3 { margin: -1px 0px 0px; padding: 10px 0px 10px 7px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: start;  }
+.S4 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S5 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S6 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S7 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }
+.CodeBlock { background-color: #F5F5F5; margin: 10px 15px 10px 0; display: inline-block }
+.S8 { border-left: 0.666667px solid rgb(217, 217, 217); border-right: 0.666667px solid rgb(217, 217, 217); border-top: 0.666667px solid rgb(217, 217, 217); border-bottom: 0px none rgb(33, 33, 33); border-radius: 4px 4px 0px 0px; padding: 6px 45px 0px 13px; line-height: 18.004px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }
+.S9 { border-left: 0.666667px solid rgb(217, 217, 217); border-right: 0.666667px solid rgb(217, 217, 217); border-top: 0px none rgb(33, 33, 33); border-bottom: 0px none rgb(33, 33, 33); border-radius: 0px; padding: 0px 45px 0px 13px; line-height: 18.004px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }
+.S10 { border-left: 0.666667px solid rgb(217, 217, 217); border-right: 0.666667px solid rgb(217, 217, 217); border-top: 0px none rgb(33, 33, 33); border-bottom: 0.666667px solid rgb(217, 217, 217); border-radius: 0px 0px 4px 4px; padding: 0px 45px 4px 13px; line-height: 18.004px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }
+.S11 { margin: 10px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S12 { border-left: 0.666667px solid rgb(217, 217, 217); border-right: 0.666667px solid rgb(217, 217, 217); border-top: 0.666667px solid rgb(217, 217, 217); border-bottom: 0.666667px solid rgb(217, 217, 217); border-radius: 4px; padding: 6px 45px 4px 13px; line-height: 18.004px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }</style></head><body><div class = rtcContent><h1  class = 'S0' id = 'T_286A6692' ><span>Working with functions handles</span></h1><div  class = 'S1'><div  class = 'S2'><span style=' font-weight: bold;'>Table of Contents</span></div><div  class = 'S3'><a href = "#H_B3D1F2CF"><span>Matlab requirements
+</span></a><a href = "#H_FD2C4A3C"><span>Continuation procedure approach
+</span></a><a href = "#H_138DD32C"><span>Final program</span></a></div></div><h2  class = 'S4' id = 'H_B3D1F2CF' ><span>Matlab requirements</span></h2><div  class = 'S5'><span>BVP solvers requires two functions handles for the system dynamics and the boundary conditions. They must fulfill the following definitions:</span></div><ul  class = 'S6'><li  class = 'S7'><span style=' font-family: monospace;'>dydx = odefun(x,y)</span></li><li  class = 'S7'><span style=' font-family: monospace;'>res  = bcfun(ya,yb)</span></li></ul><div  class = 'S5'><span>For most of the applications, it is needed to pass additionnal parameters. The continuation procedure will vary these parameters using a </span><a href = "./scheduler.html"><span>scheduler</span></a><span>.</span></div><div  class = 'S5'><span>For instance, one may want to use three additional parameters </span><span style=' font-family: monospace;'>a</span><span>,</span><span style=' font-family: monospace;'>b</span><span> and </span><span style=' font-family: monospace;'>c</span><span>.</span></div><ul  class = 'S6'><li  class = 'S7'><span style=' font-family: monospace;'>dydx = myOdefun(x,y,a,b,c)</span></li><li  class = 'S7'><span style=' font-family: monospace;'>res = myBcfun(ya,yb,a,b,c)</span></li></ul><div  class = 'S5' id = 'H_AA43CAE3' ><span>Matlab's classical way to deal with it is to use anonymous functions:</span></div><ul  class = 'S6'><li  class = 'S7'><span style=' font-family: monospace;'>odefun = @(x,y)  myOdefun(x,y,a,b,c)</span></li><li  class = 'S7'><span style=' font-family: monospace;'>bcfun = @(x,y) myBcfun(ya,yb,a,b,c)</span></li></ul><div  class = 'S5'><span>So now </span><span style=' font-family: monospace;'>odefun</span><span> and </span><span style=' font-family: monospace;'>bcfun</span><span> are functions of 2 parameters </span><span style=' font-family: monospace;'>x</span><span> and </span><span style=' font-family: monospace;'>y </span><span>but actually call </span><span style=' font-family: monospace;'>myOdefun</span><span> and </span><span style=' font-family: monospace;'>myBcfun</span><span> with the values of </span><span style=' font-family: monospace;'>a</span><span>, </span><span style=' font-family: monospace;'>b</span><span> and </span><span style=' font-family: monospace;'>c as 3 </span><span>additional parameters.</span></div><div  class = 'S5'><span>The drawback is that this approach froze the value of the parameters </span><span style=' font-family: monospace;'>a</span><span>, </span><span style=' font-family: monospace;'>b</span><span> and </span><span style=' font-family: monospace;'>c</span><span> : even if you change these parameters values, </span><span style=' font-family: monospace;'>myOdefun</span><span> and </span><span style=' font-family: monospace;'>myBcfun</span><span> will always be called with the original parameters values.</span></div><h2  class = 'S4' id = 'H_FD2C4A3C' ><span>Continuation procedure approach</span></h2><div  class = 'S5'><span>The continuation procedure toolbox provide a simple way to generate the two functions required by the BVP solvers while managing the parameters variations. The approach is similar for both the ode and boundary condition functions. At every iteration, the continuation procedure toolbox will manage the parameters update using a scheduler object. Your code only need to include one </span><span style=' font-family: monospace;'>generateFodeFcn</span><span> and </span><span style=' font-family: monospace;'>generateBCFcn</span><span> functions.</span></div><div  class = 'S5'><span>Note that the continuation procedure toolbox allows working with continuation parameters (as expected) but also include the possibility of using </span><span style=' font-family: monospace;'>fixedParams</span><span>. This is especially usefull when performing several continuation procedures, one after the other. In that case you, can decide to fix some parameters while varying others in the first continuation procedure. Then, in a second continuation procedure, you can change another set of parameters while fixing the value of the remaining parameters.</span></div><div  class = 'S5'><span></span></div><div  class = 'S5'><span>In your code, you need to :</span></div><ul  class = 'S6'><li  class = 'S7'><span>write the ode function and boundary condition functions with additionnal parameters</span></li></ul><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S8'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >dydx = myOdefun(x,y,a,b)</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% example of a ode dynamics function that depends on two parameters a &amp; b</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >dydx = [y(1)*a;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >        b*y(1)+y(2)];</span></span></div></div><div class="inlineWrapper"><div  class = 'S10'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S8'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >res = myBcfun(ya,yb,c)</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% example of a boundary condution function that depends on a parameter c</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >res=[ya(2)-yb(2);</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >    ya(1)-c];</span></span></div></div><div class="inlineWrapper"><div  class = 'S10'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div></div><ul  class = 'S6'><li  class = 'S7'><span>write a </span><span style=' font-family: monospace;'>generateFodeFcn</span><span> that generates a function handle to the ode dynamic function</span></li></ul><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S8'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >fode=generateFodeFcn(continuationParams,fixedParams)</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Retrieve parameters a,b,c in the function workspace from the continuation </span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% procedure &amp; fixed parameters</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >retrieveContinuationParameters({continuationParams,fixedParams});</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Build a handle to the BVP dynamics with the current value of a &amp; b</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >fode=@(x,y) myOdefun(x,y,a,b);</span></span></div></div><div class="inlineWrapper"><div  class = 'S10'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div></div><ul  class = 'S6'><li  class = 'S7'><span>write a </span><span style=' font-family: monospace;'>generateBC</span><span> that generates a function handle to the boundary condition function</span></li></ul><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S8'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >bcond=generateBCFcn(continuationParams,fixedParams)</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% retrieve a handle to the boundary condition function with the current parameters values</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >retrieveContinuationParameters({continuationParams,fixedParams});</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Build a handle to the boundary condition myBcfun with the current value of c</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >bcond=@(ya,yb) myBcfun(ya,yb,c);</span></span></div></div><div class="inlineWrapper"><div  class = 'S10'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div></div><div  class = 'S11'><span></span></div><div  class = 'S5'><span>Finally, the main code can now be written.</span></div><div  class = 'S5'><span>We now first to define all the parameters and their values.</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S8'><span style="white-space: pre"><span >paramStart.a=1;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >paramStart.b=0;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >paramStart.c=-1;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >paramEnd.a=10;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >paramEnd.b=3;</span></span></div></div><div class="inlineWrapper"><div  class = 'S10'><span style="white-space: pre"><span >paramEnd.c=5;</span></span></div></div></div><div  class = 'S11'><span>We define the scheduler.</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S12'><span style="white-space: pre"><span >scheduler=logScheduler(paramStart,paramEnd);</span></span></div></div></div><div  class = 'S11'><span>We need to define the problem to be solved.</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S12'><span style="white-space: pre"><span >problem=bvp4or5c(</span><span style="color: #a709f5;">"bvp5c"</span><span >,@generateFodeFcn,@generateBCFcn);</span></span></div></div></div><div  class = 'S11'><span>We need to define the initial solution to our problem</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S12'><span style="white-space: pre"><span >solInit=bvpInit(0:0.1:10,[0;0])</span></span></div></div></div><div  class = 'S11'><span>Finally, the continuation procedure can be performed.</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S8'><span style="white-space: pre"><span >cont=continuationProcedure(problem,scheduler,solInit);</span></span></div></div><div class="inlineWrapper"><div  class = 'S10'><span style="white-space: pre"><span >cont.run;</span></span></div></div></div><h2  class = 'S4' id = 'H_138DD32C' ><span>Final program</span></h2><div  class = 'S5'><span>Lets put all the pieces together</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S8'><span style="white-space: pre"><span >clearvars</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >close </span><span style="color: #a709f5;">all</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >clc</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Initial &amp; final parameters values</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >paramStart.a=1;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >paramStart.b=0;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >paramStart.c=-1;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >paramEnd.a=10;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >paramEnd.b=3;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >paramEnd.c=5;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Scheduler</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >scheduler=logScheduler(paramStart,paramEnd);</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Problem to be solved</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >problem=bvp4or5c(</span><span style="color: #a709f5;">"bvp5c"</span><span >,@generateFodeFcn,@generateBCFcn);</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Initial solution</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >solInit=bvpinit(0:0.1:10,[0;0]);</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Continuation procedure</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >cont=continuationProcedure(problem,scheduler,solInit);</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >cont.run;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >dydx = myOdefun(x,y,a,b)</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% example of a ode dynamics function that depends on two parameters a &amp; b</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >dydx = [y(1)*a;</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >        b*y(1)+y(2)];</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >res = myBcfun(ya,yb,c)</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% example of a boundary condution function that depends on a parameter c</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >res=[ya(2)-yb(2);</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >    ya(1)-c];</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >fode=generateFodeFcn(continuationParams,fixedParams)</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Retrieve parameters a,b,c in the function workspace from the continuation </span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% procedure &amp; fixed parameters</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >retrieveContinuationParameters({continuationParams,fixedParams});</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Build a handle to the BVP dynamics with the current value of a &amp; b</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >fode=@(x,y) myOdefun(x,y,a,b);</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >bcond=generateBCFcn(continuationParams,fixedParams)</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% retrieve a handle to the boundary condition function with the current parameters values</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >retrieveContinuationParameters({continuationParams,fixedParams});</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #008013;">% Build a handle to the boundary condition myBcfun with the current value of c</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span >bcond=@(ya,yb) myBcfun(ya,yb,c);</span></span></div></div><div class="inlineWrapper"><div  class = 'S9'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S10'>&nbsp;</div></div></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+function dydx = myOdefun(x,y,a,b)
+%% MYODEFUN Working with functions handles
+%% Matlab requirements
+% BVP solvers requires two functions handles for the system dynamics and the 
+% boundary conditions. They must fulfill the following definitions:
+%% 
+% * |dydx = odefun(x,y)|
+% * |res  = bcfun(ya,yb)|
+%% 
+% For most of the applications, it is needed to pass additionnal parameters. 
+% The continuation procedure will vary these parameters using a <./scheduler.mlx 
+% scheduler>.
+% 
+% For instance, one may want to use three additional parameters |a|,|b| and 
+% |c|.
+%% 
+% * |dydx = myOdefun(x,y,a,b,c)|
+% * |res = myBcfun(ya,yb,a,b,c)|
+%% 
+% Matlab's classical way to deal with it is to use anonymous functions:
+%% 
+% * |odefun = @(x,y)  myOdefun(x,y,a,b,c)|
+% * |bcfun = @(x,y) myBcfun(ya,yb,a,b,c)|
+%% 
+% So now |odefun| and |bcfun| are functions of 2 parameters |x| and |y| but 
+% actually call |myOdefun| and |myBcfun| with the values of |a|, |b| and |c as 
+% 3| additional parameters.
+% 
+% The drawback is that this approach froze the value of the parameters |a|, 
+% |b| and |c| : even if you change these parameters values, |myOdefun| and |myBcfun| 
+% will always be called with the original parameters values.
+%% Continuation procedure approach
+% The continuation procedure toolbox provide a simple way to generate the two 
+% functions required by the BVP solvers while managing the parameters variations. 
+% The approach is similar for both the ode and boundary condition functions. At 
+% every iteration, the continuation procedure toolbox will manage the parameters 
+% update using a scheduler object. Your code only need to include one |generateFodeFcn| 
+% and |generateBCFcn| functions.
+% 
+% Note that the continuation procedure toolbox allows working with continuation 
+% parameters (as expected) but also include the possibility of using |fixedParams|. 
+% This is especially usefull when performing several continuation procedures, 
+% one after the other. In that case you, can decide to fix some parameters while 
+% varying others in the first continuation procedure. Then, in a second continuation 
+% procedure, you can change another set of parameters while fixing the value of 
+% the remaining parameters.
+% 
+% 
+% 
+% In your code, you need to :
+%% 
+% * write the ode function and boundary condition functions with additionnal 
+% parameters
+% example of a ode dynamics function that depends on two parameters a & b
+dydx = [y(1)*a;
+        b*y(1)+y(2)];
+end
+%%
+function res = myBcfun(ya,yb,c)
+% example of a boundary condution function that depends on a parameter c
+res=[ya(2)-yb(2);
+    ya(1)-c];
+end
+%% 
+% * write a |generateFodeFcn| that generates a function handle to the ode dynamic 
+% function
+function fode=generateFodeFcn(continuationParams,fixedParams)
+% Retrieve parameters a,b,c in the function workspace from the continuation 
+% procedure & fixed parameters
+retrieveContinuationParameters({continuationParams,fixedParams});
+% Build a handle to the BVP dynamics with the current value of a & b
+fode=@(x,y) myOdefun(x,y,a,b);
+end
+%% 
+% * write a |generateBC| that generates a function handle to the boundary condition 
+% function
+function bcond=generateBCFcn(continuationParams,fixedParams)
+% retrieve a handle to the boundary condition function with the current parameters values
+retrieveContinuationParameters({continuationParams,fixedParams});
+% Build a handle to the boundary condition myBcfun with the current value of c
+bcond=@(ya,yb) myBcfun(ya,yb,c);
+end
+%% 
+% 
+% 
+% Finally, the main code can now be written.
+% 
+% We now first to define all the parameters and their values.
+paramStart.a=1;
+paramStart.b=0;
+paramStart.c=-1;
+paramEnd.a=10;
+paramEnd.b=3;
+paramEnd.c=5;
+%% 
+% We define the scheduler.
+scheduler=logScheduler(paramStart,paramEnd);
+%% 
+% We need to define the problem to be solved.
+problem=bvp4or5c("bvp5c",@generateFodeFcn,@generateBCFcn);
+%% 
+% We need to define the initial solution to our problem
+solInit=bvpInit(0:0.1:10,[0;0])
+%% 
+% Finally, the continuation procedure can be performed.
+cont=continuationProcedure(problem,scheduler,solInit);
+cont.run;
+%% Final program
+% Lets put all the pieces together
+clearvars
+close all
+clc
+% Initial & final parameters values
+paramStart.a=1;
+paramStart.b=0;
+paramStart.c=-1;
+paramEnd.a=10;
+paramEnd.b=3;
+paramEnd.c=5;
+% Scheduler
+scheduler=logScheduler(paramStart,paramEnd);
+% Problem to be solved
+problem=bvp4or5c("bvp5c",@generateFodeFcn,@generateBCFcn);
+% Initial solution
+solInit=bvpinit(0:0.1:10,[0;0]);
+% Continuation procedure
+cont=continuationProcedure(problem,scheduler,solInit);
+cont.run;
+function dydx = myOdefun(x,y,a,b)
+% example of a ode dynamics function that depends on two parameters a & b
+dydx = [y(1)*a;
+        b*y(1)+y(2)];
+end
+function res = myBcfun(ya,yb,c)
+% example of a boundary condution function that depends on a parameter c
+res=[ya(2)-yb(2);
+    ya(1)-c];
+end
+function fode=generateFodeFcn(continuationParams,fixedParams)
+% Retrieve parameters a,b,c in the function workspace from the continuation 
+% procedure & fixed parameters
+retrieveContinuationParameters({continuationParams,fixedParams});
+% Build a handle to the BVP dynamics with the current value of a & b
+fode=@(x,y) myOdefun(x,y,a,b);
+end
+function bcond=generateBCFcn(continuationParams,fixedParams)
+% retrieve a handle to the boundary condition function with the current parameters values
+retrieveContinuationParameters({continuationParams,fixedParams});
+% Build a handle to the boundary condition myBcfun with the current value of c
+bcond=@(ya,yb) myBcfun(ya,yb,c);
+end
+##### SOURCE END #####
+-->
+</div></body></html>

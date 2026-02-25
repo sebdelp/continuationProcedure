@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>doNotCheckParameterIsAfunction</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S3 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }
+.S4 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.CodeBlock { background-color: #F5F5F5; margin: 10px 15px 10px 0; display: inline-block }
+.S5 { border-left: 0.666667px solid rgb(217, 217, 217); border-right: 0.666667px solid rgb(217, 217, 217); border-top: 0.666667px solid rgb(217, 217, 217); border-bottom: 0px none rgb(33, 33, 33); border-radius: 4px 4px 0px 0px; padding: 6px 45px 0px 13px; line-height: 18.004px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }
+.S6 { border-left: 0.666667px solid rgb(217, 217, 217); border-right: 0.666667px solid rgb(217, 217, 217); border-top: 0px none rgb(33, 33, 33); border-bottom: 0px none rgb(33, 33, 33); border-radius: 0px; padding: 0px 45px 0px 13px; line-height: 18.004px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }
+.S7 { border-left: 0.666667px solid rgb(217, 217, 217); border-right: 0.666667px solid rgb(217, 217, 217); border-top: 0px none rgb(33, 33, 33); border-bottom: 0.666667px solid rgb(217, 217, 217); border-radius: 0px 0px 4px 4px; padding: 0px 45px 4px 13px; line-height: 18.004px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }
+.S8 { margin: 10px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>doNotCheckParameterIsAfunction</span></h1><div  class = 'S1'><span>The continuation procedure dynamically create variables corresponding to the parameters when calling </span><a href = "./retrieveContinuationParameters.html"><span>retrieveContinuationParameters</span></a><span>. This works well as long as the parameters do not have the same name as an existing function.</span></div><div  class = 'S1'><span>If you are not very familiar with function workspace, you may :</span></div><ul  class = 'S2'><li  class = 'S3'><span>avoid using parameters that have names similar with functions</span></li><li  class = 'S3'><span>Jump to the </span><a href = "#H_65FF26C5"><span>Possible fix</span></a><span> section</span></li></ul><h2  class = 'S4'><span>Explanation of the issue</span></h2><div  class = 'S1'><span>In the recent versions of Matlab, functions are preprocessed before execution and when a variable is not explicitely created in the function workspace, Matlab will use any existing function instead of the variable. </span></div><div  class = 'S1'><span>The following code illustrate the issue.</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S5'><span style="white-space: pre"><span style="color: #008013;">% Run the function</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >test(2);</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >res=test(x)</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #008013;">% Dynamically create the beta variable</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #008013;">% beta is also a Matlab built-in function</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >eval(</span><span style="color: #a709f5;">'beta=2;'</span><span >); </span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >whos  </span><span style="color: #008013;">% You can check that at run time, the beta variable exists</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >res=beta+x; </span></span></div></div><div class="inlineWrapper"><div  class = 'S7'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div></div><div  class = 'S8'><span>The </span><span style=' font-family: monospace;'>beta</span><span> variable is dynamically created at runtime within the </span><span style=' font-family: monospace;'>test</span><span> function workspace. This can be verified with the output of the "</span><span style=' font-family: monospace;'>who</span><span>" command. However, the last line "</span><span style=' font-family: monospace;'>res=beta+x;</span><span>" always throw an error as the built-in "</span><span style=' font-family: monospace;'>beta</span><span>" function is called by the preprocessor instead of using the variable </span><span style=' font-family: monospace;'>beta</span><span>.</span></div><div  class = 'S1'><span>By default, the continuation procedure toolbox will generate an error if a parameter name is similar to a function name.</span></div><h2  class = 'S4' id = 'H_65FF26C5' ><span>Possible fix</span></h2><div  class = 'S1'><span>If you still want to use parameters that are also function name, a simple fix consists in initializing these variable with any value (empty array, NaN, etc).</span></div><div  class = 'S1'><span>Here is a fix for the sample program.</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S5'><span style="white-space: pre"><span style="color: #008013;">% Run the function</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >test(2);</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >res=test(x)</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #008013;">% Initialize beta so it is recognized by the preprocessor</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >beta=[];</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #008013;">% Dynamically create the beta variable</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #008013;">% beta is also a Matlab built-in function</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >eval(</span><span style="color: #a709f5;">'beta=2;'</span><span >); </span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >res=beta+x; </span></span></div></div><div class="inlineWrapper"><div  class = 'S7'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div></div><div  class = 'S8'><span>In the case of the continuation procedure toolbox, you will need such a fix in the </span><span style=' font-family: monospace;'>generateFodeFcn</span><span> and </span><span style=' font-family: monospace;'>generateBCFcn</span><span> functions. So you simply need to initialize the parameters with name similar to a Matalb function. This is illustrated below, cf. the added "</span><span style=' font-family: monospace;'>beta=[];</span><span>" lines.</span></div><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S5' id = 'M_F519D874' ><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >fode=generateFodeFcn(continuationParams,fixedParams)</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #008013;">% Retrieve parameters "l" in the function workspace from the continuation </span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #008013;">% procedure &amp; fixed parameters</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >beta=[]; </span><span style="color: #008013;">% Fix the issue</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >retrieveContinuationParameters({continuationParams,fixedParams});</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #008013;">% Build a handle to the BVP dynamics</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >fode=@(x,y) myOdeFun(x,y,beta);</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #0e00ff;">function </span><span >bcond=generateBCFcn(continuationParams,fixedParams)</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >beta=[]; </span><span style="color: #008013;">% Fix the issue</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S6'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >retrieveContinuationParameters({continuationParams,fixedParams});</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span style="color: #008013;">% Build a handle to the boundary condition function</span></span></div></div><div class="inlineWrapper"><div  class = 'S6'><span style="white-space: pre"><span >bcond=@(ya,yb) myBcfun(ya,yb,beta);</span></span></div></div><div class="inlineWrapper"><div  class = 'S7'><span style="white-space: pre"><span style="color: #0e00ff;">end</span></span></div></div></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% doNotCheckParameterIsAfunction
+% The continuation procedure dynamically create variables corresponding to the 
+% parameters when calling <./retrieveContinuationParameters.mlx retrieveContinuationParameters>. 
+% This works well as long as the parameters do not have the same name as an existing 
+% function.
+% 
+% If you are not very familiar with function workspace, you may :
+%% 
+% * avoid using parameters that have names similar with functions
+% * Jump to the Possible fix section
+%% Explanation of the issue
+% In the recent versions of Matlab, functions are preprocessed before execution 
+% and when a variable is not explicitely created in the function workspace, Matlab 
+% will use any existing function instead of the variable. 
+% 
+% The following code illustrate the issue.
+
+% Run the function
+test(2);
+
+function res=test(x)
+% Dynamically create the beta variable
+% beta is also a Matlab built-in function
+eval('beta=2;'); 
+whos  % You can check that at run time, the beta variable exists
+res=beta+x; 
+end
+%% 
+% The |beta| variable is dynamically created at runtime within the |test| function 
+% workspace. This can be verified with the output of the "|who|" command. However, 
+% the last line "|res=beta+x;|" always throw an error as the built-in "|beta|" 
+% function is called by the preprocessor instead of using the variable |beta|.
+% 
+% By default, the continuation procedure toolbox will generate an error if a 
+% parameter name is similar to a function name.
+%% Possible fix
+% If you still want to use parameters that are also function name, a simple 
+% fix consists in initializing these variable with any value (empty array, NaN, 
+% etc).
+% 
+% Here is a fix for the sample program.
+
+% Run the function
+test(2);
+
+function res=test(x)
+% Initialize beta so it is recognized by the preprocessor
+beta=[];
+% Dynamically create the beta variable
+% beta is also a Matlab built-in function
+eval('beta=2;'); 
+res=beta+x; 
+end
+%% 
+% In the case of the continuation procedure toolbox, you will need such a fix 
+% in the |generateFodeFcn| and |generateBCFcn| functions. So you simply need to 
+% initialize the parameters with name similar to a Matalb function. This is illustrated 
+% below, cf. the added "|beta=[];|" lines.
+
+function fode=generateFodeFcn(continuationParams,fixedParams)
+% Retrieve parameters "l" in the function workspace from the continuation 
+% procedure & fixed parameters
+beta=[]; % Fix the issue
+
+retrieveContinuationParameters({continuationParams,fixedParams});
+% Build a handle to the BVP dynamics
+fode=@(x,y) myOdeFun(x,y,beta);
+end
+
+function bcond=generateBCFcn(continuationParams,fixedParams)
+beta=[]; % Fix the issue
+
+
+retrieveContinuationParameters({continuationParams,fixedParams});
+% Build a handle to the boundary condition function
+bcond=@(ya,yb) myBcfun(ya,yb,beta);
+end
+##### SOURCE END #####
+-->
+</div></body></html>

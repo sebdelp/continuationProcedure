@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Release notes</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S2 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S3 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }
+.S4 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Release notes</span></h1><h2  class = 'S1'><span>v0.5.0</span></h2><ul  class = 'S2'><li  class = 'S3'><span>Added initialization of problem with free final time</span></li></ul><h2  class = 'S1'><span>v0.4.0</span></h2><ul  class = 'S2'><li  class = 'S3'><span>Added </span><span style=' font-family: monospace;'>solValidationFcn</span><span> to solvers +  </span><span style=' font-family: monospace;'>interriorBarrier</span><span> example</span></li></ul><h2  class = 'S1'><span>v0.3.0</span></h2><ul  class = 'S2'><li  class = 'S3'><span>The </span><span style=' font-family: monospace;'>OCPsteadyStateInitialization</span><span> can now pass various parameters to the underlying </span><span style=' font-family: monospace;'>continuationProcedure</span><span> object.</span></li><li  class = 'S3'><span>The continuation procedure history now stores the intermediate values of the parameters.</span></li><li  class = 'S3'><span>added </span><span style=' font-family: monospace;'>createStructureFromVariable</span><span> as an helper function</span></li></ul><h2  class = 'S1'><span>v0.2.8</span></h2><ul  class = 'S2'><li  class = 'S3'><span>fixed bug in initialization when </span><span style=' font-family: monospace;'>doNotCheckInitialSol=true (added a call to modifySolutionFcn)</span><span>.</span></li><li  class = 'S3'><span>Added </span><span style=' font-family: monospace;'>catchMeshPointsError</span><span> to </span><span style=' font-family: monospace;'>bvp4or5c</span><span> object.</span></li><li  class = 'S3'><span>Added </span><span style=' font-family: monospace;'>OCPsteadyStateInitialization, ivp</span><span> objects.</span></li><li  class = 'S3'><span>Dependency on the </span><a href = "https://fr.mathworks.com/matlabcentral/fileexchange/169628-iterative-display"><span>Iterative Toolbox</span></a><span> added to the installer.</span></li></ul><h2  class = 'S1'><span>v0.2.7</span></h2><ul  class = 'S2'><li  class = 'S3'><span>minor bugs corrected </span></li></ul><h2  class = 'S1'><span>v0.2.6</span></h2><ul  class = 'S2'><li  class = 'S3'><span>minor bugs corrected in p</span><span style=' font-family: monospace;'>lothistory</span></li></ul><h2  class = 'S1'><span>v0.2.5</span></h2><ul  class = 'S2'><li  class = 'S3'><span style=' font-family: monospace;'>iterativeDisplay</span><span> object deleted at the end of the continuation procedure</span></li><li  class = 'S3'><span>fixed fields checking in </span><span style=' font-family: monospace;'>abstractScheduler</span><span> object</span></li></ul><h2  class = 'S1'><span>v0.2.4 </span></h2><ul  class = 'S2'><li  class = 'S3'><span>Added the object method solveProblem to the abstractContProcedureProblem class</span></li></ul><h2  class = 'S1'><span>v0.2.3 </span></h2><ul  class = 'S2'><li  class = 'S3'><span>New solver added BVPTWP</span></li><li  class = 'S3'><span>Added state constrained &amp; solver benchmark example </span></li></ul><h2  class = 'S1'><span>v0.2.2 </span></h2><ul  class = 'S2'><li  class = 'S3'><span>Continuation procedure is now an object</span></li><li  class = 'S3'><span>Examples have been rewriten accordingly</span></li><li  class = 'S3'><span> Documentation has been updated</span></li></ul><h2  class = 'S1'><span>v0.2.0 </span></h2><ul  class = 'S2'><li  class = 'S3'><span>Scheduler &amp; problems are now objects</span></li><li  class = 'S3'><span>Examples have been rewriten</span></li><li  class = 'S3'><span>Documentation has been updated</span></li></ul><h2  class = 'S1'><span>v0.1.2 </span></h2><ul  class = 'S2'><li  class = 'S3'><span>Added example and fixed typos in the doc</span></li><li  class = 'S3'><span>Removed the history of the </span><span style=' font-family: monospace;'>continuationProcedure</span><span> output as it is now stored within status.history</span></li></ul><h2  class = 'S1'><span>v0.1.1 </span></h2><ul  class = 'S2'><li  class = 'S3'><span>Changed optional parameter </span><span style=' font-family: monospace;'>fixedParam</span><span> to </span><span style=' font-family: monospace;'>fixedParams</span></li><li  class = 'S3'><span>Fixed various bugs (</span><span style=' font-family: monospace;'>cputime</span><span>, </span><span style=' font-family: monospace;'>modifySolutionFcn</span><span>)</span></li></ul><h2  class = 'S1'><span></span></h2><div  class = 'S4'></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Release notes
+%% v0.5.0
+%% 
+% * Added initialization of problem with free final time
+%% v0.4.0
+%% 
+% * Added |solValidationFcn| to solvers +  |interriorBarrier| example
+%% v0.3.0
+%% 
+% * The |OCPsteadyStateInitialization| can now pass various parameters to the 
+% underlying |continuationProcedure| object.
+% * The continuation procedure history now stores the intermediate values of 
+% the parameters.
+% * added |createStructureFromVariable| as an helper function
+%% v0.2.8
+%% 
+% * fixed bug in initialization when |doNotCheckInitialSol=true (added a call 
+% to modifySolutionFcn)|.
+% * Added |catchMeshPointsError| to |bvp4or5c| object.
+% * Added |OCPsteadyStateInitialization, ivp| objects.
+% * Dependency on the <https://fr.mathworks.com/matlabcentral/fileexchange/169628-iterative-display 
+% Iterative Toolbox> added to the installer.
+%% v0.2.7
+%% 
+% * minor bugs corrected 
+%% v0.2.6
+%% 
+% * minor bugs corrected in p|lothistory|
+%% v0.2.5
+%% 
+% * |iterativeDisplay| object deleted at the end of the continuation procedure
+% * fixed fields checking in |abstractScheduler| object
+%% v0.2.4 
+%% 
+% * Added the object method solveProblem to the abstractContProcedureProblem 
+% class
+%% v0.2.3 
+%% 
+% * New solver added BVPTWP
+% * Added state constrained & solver benchmark example 
+%% v0.2.2 
+%% 
+% * Continuation procedure is now an object
+% * Examples have been rewriten accordingly
+% * Documentation has been updated
+%% v0.2.0 
+%% 
+% * Scheduler & problems are now objects
+% * Examples have been rewriten
+% * Documentation has been updated
+%% v0.1.2 
+%% 
+% * Added example and fixed typos in the doc
+% * Removed the history of the |continuationProcedure| output as it is now stored 
+% within status.history
+%% v0.1.1 
+%% 
+% * Changed optional parameter |fixedParam| to |fixedParams|
+% * Fixed various bugs (|cputime|, |modifySolutionFcn|)
+%% 
+%
+##### SOURCE END #####
+-->
+</div></body></html>

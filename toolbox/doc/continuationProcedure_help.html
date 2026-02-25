@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Continuation Procedure Toolbox</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 3px; border: 0.666667px solid rgb(191, 191, 191); border-collapse: collapse;  }
+.S3 { background-color: rgba(0, 0, 0, 0);  }
+.S4 { border: 0.666667px solid rgb(191, 191, 191); vertical-align: top;  }
+.S5 { margin: 2px 10px 2px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: break-spaces; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S6 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Continuation Procedure Toolbox</span></h1><div  class = 'S1'><span>Performs continuation procedure for Boundary Value Problems</span></div><div  class = 'S1'><span>The Continuation Procedure Toolbox allows performing homotopy and more general continuation procedures frequently encountered when working with optimal control problems. </span></div><div  class = 'S1'><span>If you use this toolbox in your reasearch, please cite it as:</span></div><table  class = 'S2'><col/><tr  class = 'S3'><td  class = 'S4'><div  class = 'S5'><span>Arun Kumar Kantheti, Denis Berdjag, Sebastien Delprat, Aamir Kamran. </span></div><div  class = 'S5'><span>Eco-Driving of Metro Trains Considering Variable Efficiency of Propulsion System.</span></div><div  class = 'S5'><span> </span><span style=' font-style: italic;'>IEEE Transactions on Control Systems Technology</span><span>, 6, pp.25-30.</span></div><div  class = 'S5'><span> </span><a href = "https://dx.doi.org/10.1109/TCST.2025.3549274"><span>⟨10.1109/TCST.2025.3549274⟩</span></a><span>.</span><span> </span><a href = "https://hal.science/hal-04978646v1"><span>⟨hal-04978646⟩</span></a></div></td></tr></table><h2  class = 'S6'><a href = "./GettingStarted.html"><span>Get started</span></a></h2><div  class = 'S1'><span>Learn how to implement a continuation procedure through a simple example.</span></div><h2  class = 'S6'><a href = "./continuationProcedure.html"><span>Continuation Procedure</span></a></h2><div  class = 'S1'><span>This is the documentation of the main code.</span></div><h2  class = 'S6'><a href = "./bvpSolvers.html"><span>Boundary Value Problem Solvers</span></a></h2><div  class = 'S1'><span>Explanation about the available BVP solvers.</span></div><h2  class = 'S6'><a href = "./schedulingAlgorithm.html"><span>Scheduling Algorithm</span></a></h2><div  class = 'S1'><span>This is the algorithm that allows varying the continuation procedure parameters.</span></div><h2  class = 'S6'><a href = "./workingWithHandles.html"><span>Working with function handles</span></a></h2><div  class = 'S1'><span>In order to update the function handles manipulated by the continuation procedure, some specific functions needs to be writen.</span></div><h2  class = 'S6'><a href = "./displayInformation.html"><span>Display information</span></a></h2><div  class = 'S1'><span>This section explain how to display custom information.</span></div><h2  class = 'S6'><a href = "./plottingSolutions.html"><span>Plotting solutions</span></a></h2><div  class = 'S1'><span>Repetitively plotting data with Matlab can be slow . A set of helpers functions are provided to efficiently plot the solution obtained at every continuation procedure iteration.</span></div><h2  class = 'S6'><a href = "./initializationOfOCP.html"><span>Computing initial solutions</span></a></h2><div  class = 'S1'><span>Sometimes it can be difficult to fin an initial solution of the first problem. Different approaches can be automatically implemented to ease their computation.</span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><a href = "./releaseNotes.html"><span>Release notes</span></a></div><div  class = 'S1'><span></span></div><div  class = 'S1'></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Continuation Procedure Toolbox
+% Performs continuation procedure for Boundary Value Problems
+%% 
+% The Continuation Procedure Toolbox allows performing homotopy and more general 
+% continuation procedures frequently encountered when working with optimal control 
+% problems. 
+% 
+% If you use this toolbox in your reasearch, please cite it as:
+%% 
+% Arun Kumar Kantheti, Denis Berdjag, Sebastien Delprat, Aamir Kamran. 
+% 
+% Eco-Driving of Metro Trains Considering Variable Efficiency of Propulsion 
+% System.
+% 
+% _IEEE Transactions on Control Systems Technology_, 6, pp.25-30.
+% 
+% <https://dx.doi.org/10.1109/TCST.2025.3549274 ⟨10.1109/TCST.2025.3549274⟩>. 
+% <https://hal.science/hal-04978646v1 ⟨hal-04978646⟩>
+%% <./GettingStarted.mlx Get started>
+% Learn how to implement a continuation procedure through a simple example.
+%% <./continuationProcedure.mlx Continuation Procedure>
+% This is the documentation of the main code.
+%% <./bvpSolvers.mlx Boundary Value Problem Solvers>
+% Explanation about the available BVP solvers.
+%% <./schedulingAlgorithm.mlx Scheduling Algorithm>
+% This is the algorithm that allows varying the continuation procedure parameters.
+%% <./workingWithHandles.mlx Working with function handles>
+% In order to update the function handles manipulated by the continuation procedure, 
+% some specific functions needs to be writen.
+%% <./displayInformation.mlx Display information>
+% This section explain how to display custom information.
+%% <./plottingSolutions.mlx Plotting solutions>
+% Repetitively plotting data with Matlab can be slow . A set of helpers functions 
+% are provided to efficiently plot the solution obtained at every continuation 
+% procedure iteration.
+%% <./initializationOfOCP.mlx Computing initial solutions>
+% Sometimes it can be difficult to fin an initial solution of the first problem. 
+% Different approaches can be automatically implemented to ease their computation.
+% 
+% 
+% 
+% <./releaseNotes.mlx Release notes>
+% 
+% 
+% 
+%
+##### SOURCE END #####
+-->
+</div></body></html>

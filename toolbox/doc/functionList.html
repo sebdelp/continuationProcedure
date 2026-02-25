@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Function list</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S3 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S4 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Function list</span></h1><div  class = 'S1'><span></span></div><h2  class = 'S2'><span>Objects &amp; object methods</span></h2><ul  class = 'S3'><li  class = 'S4'><a href = "./continuationProcedure.html"><span>Continuation Procedure</span></a></li></ul><div  class = 'S1'><span>                </span><a href = "./continuationProcedure_run.html"><span>run</span></a><span>                            Run the continuation procedure</span></div><div  class = 'S1'><span>                </span><a href = "./continuationProcedure_initialization.html"><span>initialization</span></a><span>               Initialize the continuation procedure</span></div><div  class = 'S1'><span>                </span><a href = "./continuationProcedure_takeStep.html"><span>takeStep</span></a><span style=' font-family: monospace;'>          </span><span>Performs a single step of the continuation procedure</span></div><div  class = 'S1'><span></span></div><ul  class = 'S3'><li  class = 'S4'><span>Solvers</span></li></ul><div  class = 'S1'><span>                        </span><a href = "./bvp4or5c.html"><span>bvp4or5c</span></a><span>            Matlab's internal solvers</span></div><div  class = 'S1'><span>                        </span><a href = "./bvp2p.html"><span>bcvp2</span></a><span>                 A solver from /Cash &amp; al. 2013/</span></div><div  class = 'S1'><span>                        </span><a href = ".\ivp.html"><span>ivp</span></a><span>                      Solves an Initial Value Problem</span></div><ul  class = 'S3'><li  class = 'S4'><span>Schedulers</span></li></ul><div  class = 'S1'><span>                        </span><a href = "./linearScheduler.html"><span>Linear scheduler</span></a></div><div  class = 'S1'><span>                        </span><a href = "./logScheduler.html"><span>Logarithmic scheduler</span></a></div><div  class = 'S1'><span></span></div><ul  class = 'S3'><li  class = 'S4'><span>Initialization of continuation procedure</span></li></ul><div  class = 'S1'><span>                        </span><a href = "./OCPsteadyStateInitialization.html"><span>OCPsteadyStateInitialization</span></a><span>    An object to compute an initial solution for some optimal control problem.</span></div><h2  class = 'S2'><span>Helpers</span></h2><div  class = 'S1'><a href = "./retrieveContinuationParameters.html"><span>retrieveContinuationParameters</span></a><span>    Writes continuation parameters into the workspace</span></div><div  class = 'S1'><a href = "./createStructureFromVariable.html"><span>createStructureFromVariable</span></a><span>         Create a structure with the provided variable</span></div><div  class = 'S1'><span></span></div><h2  class = 'S2'><span>Graphic output</span></h2><div  class = 'S1'><a href = "./plotHistory.html"><span>plotHistory</span></a><span>                                      Plot the value of the schedule parameter </span><span style="font-family: STIXGeneral-webfont, serif; font-style: italic; font-weight: 400; color: rgb(33, 33, 33);">λ</span><span> over the iterations</span></div><div  class = 'S1'></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Function list
+% 
+%% Objects & object methods
+%% 
+% * <./continuationProcedure.mlx Continuation Procedure>
+%% 
+% <./continuationProcedure_run.mlx run>                            Run the continuation 
+% procedure
+% 
+% <./continuationProcedure_initialization.mlx initialization>               
+% Initialize the continuation procedure
+% 
+% <./continuationProcedure_takeStep.mlx takeStep>          Performs a single 
+% step of the continuation procedure
+% 
+% 
+%% 
+% * Solvers
+%% 
+% <./bvp4or5c.mlx bvp4or5c>            Matlab's internal solvers
+% 
+% <./bvp2p.mlx bcvp2>                 A solver from /Cash & al. 2013/
+% 
+% <.\ivp.mlx ivp>                      Solves an Initial Value Problem
+%% 
+% * Schedulers
+%% 
+% <./linearScheduler.mlx Linear scheduler>
+% 
+% <./logScheduler.mlx Logarithmic scheduler>
+% 
+% 
+%% 
+% * Initialization of continuation procedure
+%% 
+% <./OCPsteadyStateInitialization.mlx OCPsteadyStateInitialization>    An object 
+% to compute an initial solution for some optimal control problem.
+%% Helpers
+% <./retrieveContinuationParameters.mlx retrieveContinuationParameters>    Writes 
+% continuation parameters into the workspace
+% 
+% <./createStructureFromVariable.mlx createStructureFromVariable>         Create 
+% a structure with the provided variable
+% 
+% 
+%% Graphic output
+% <./plotHistory.mlx plotHistory>                                      Plot 
+% the value of the schedule parameter $\lambda$ over the iterations
+% 
+%
+##### SOURCE END #####
+-->
+</div></body></html>
